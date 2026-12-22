@@ -49,6 +49,10 @@ flowchart LR
     csv -->|"Auto Loader"| b_txn --> s_txn --> g_sales
     pg -.-> b_prod --> s_prod --> g_prod
     pg -.-> b_inv --> s_inv --> g_inv
+
+    %% Blank space so GitHub's zoom buttons don't cover the gold tables
+    g_sales ~~~ pad["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    style pad fill:none,stroke:none
 ```
 
 Dotted arrows are loads that happen outside this repo. `calendar` has no source table: it is generated from a date range.
@@ -99,7 +103,7 @@ The pipeline builds these as streaming tables in `retail_silver`. Salesforce fie
 | `inventory` | Adds `inventory_status`: `LOW STOCK` when stock is below the reorder level, otherwise `HEALTHY` |
 | `transactions` | Adds `gross_amount`, which is `quantity` × `selling_price` |
 
-Data quality rules run at the same time. Some drop the bad row. The rest let it through and count a violation in the pipeline's data quality metrics.
+Data quality rules run at the same time. Most let a bad row through and count a violation in the pipeline's data quality metrics. The stricter ones drop the row or, in one case, stop the run.
 
 | Table | Row is dropped when | Row is kept, but counted as a violation, when |
 | --- | --- | --- |
